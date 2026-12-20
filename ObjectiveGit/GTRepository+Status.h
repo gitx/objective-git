@@ -25,11 +25,11 @@ typedef NS_OPTIONS(NSInteger, GTFileStatusFlags) {
 	GTFileStatusRenamedInIndex     = GIT_STATUS_INDEX_RENAMED,
 	GTFileStatusTypeChangedInIndex = GIT_STATUS_INDEX_TYPECHANGE,
 
-	GTFileStatusNewInWorktree         = GIT_STATUS_WT_NEW,
-	GTFileStatusModifiedInWorktree    = GIT_STATUS_WT_MODIFIED,
-	GTFileStatusDeletedInWorktree     = GIT_STATUS_WT_DELETED,
-	GTFileStatusTypeChangedInWorktree = GIT_STATUS_WT_TYPECHANGE,
-	GTFileStatusRenamedInWorktree     = GIT_STATUS_WT_RENAMED,
+	GTFileStatusNewInWorktree         = GIT_STATUS_WORKDIR_NEW,
+	GTFileStatusModifiedInWorktree    = GIT_STATUS_WORKDIR_MODIFIED,
+	GTFileStatusDeletedInWorktree     = GIT_STATUS_WORKDIR_DELETED,
+	GTFileStatusTypeChangedInWorktree = GIT_STATUS_WORKDIR_TYPECHANGE,
+	GTFileStatusRenamedInWorktree     = GIT_STATUS_WORKDIR_RENAMED,
 
 	GTFileStatusIgnored = GIT_STATUS_IGNORED,
 };
@@ -59,20 +59,20 @@ extern NSString *const GTRepositoryStatusOptionsFlagsKey;
 ///
 /// See status.h for documentation of each individual flag.
 typedef enum {
-	GTRepositoryStatusFlagsIncludeUntracked = GIT_STATUS_OPT_INCLUDE_UNTRACKED,
-	GTRepositoryStatusFlagsIncludeIgnored = GIT_STATUS_OPT_INCLUDE_IGNORED,
-	GTRepositoryStatusFlagsIncludeUnmodified = GIT_STATUS_OPT_INCLUDE_UNMODIFIED,
-	GTRepositoryStatusFlagsExcludeSubmodules = GIT_STATUS_OPT_EXCLUDE_SUBMODULES,
-	GTRepositoryStatusFlagsRecurseUntrackedDirectories = GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS,
-	GTRepositoryStatusFlagsDisablePathspecMatch = GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH,
-	GTRepositoryStatusFlagsRecurseIgnoredDirectories = GIT_STATUS_OPT_RECURSE_IGNORED_DIRS,
-	GTRepositoryStatusFlagsRenamesHeadToIndex = GIT_STATUS_OPT_RENAMES_HEAD_TO_INDEX,
-	GTRepositoryStatusFlagsRenamesIndexToWorkingDirectory = GIT_STATUS_OPT_RENAMES_INDEX_TO_WORKDIR,
-	GTRepositoryStatusFlagsRenamesFromRewrites = GIT_STATUS_OPT_RENAMES_FROM_REWRITES,
-	GTRepositoryStatusFlagsSortCaseSensitively = GIT_STATUS_OPT_SORT_CASE_SENSITIVELY,
-	GTRepositoryStatusFlagsSortCaseInsensitively = GIT_STATUS_OPT_SORT_CASE_INSENSITIVELY,
-	GTRepositoryStatusFlagsIncludeUnreadable = GIT_STATUS_OPT_INCLUDE_UNREADABLE,
-	GTRepositoryStatusFlagsIncludeUnreadableAsUntracked = GIT_STATUS_OPT_INCLUDE_UNREADABLE_AS_UNTRACKED,
+	GTRepositoryStatusFlagsIncludeUntracked = GIT_STATUS_INCLUDE_UNTRACKED,
+	GTRepositoryStatusFlagsIncludeIgnored = GIT_STATUS_INCLUDE_IGNORED,
+	GTRepositoryStatusFlagsIncludeUnmodified = GIT_STATUS_INCLUDE_UNMODIFIED,
+	GTRepositoryStatusFlagsExcludeSubmodules = GIT_STATUS_EXCLUDE_SUBMODULES,
+	GTRepositoryStatusFlagsRecurseUntrackedDirectories = GIT_STATUS_RECURSE_UNTRACKED_DIRS,
+	GTRepositoryStatusFlagsDisablePathspecMatch = GIT_STATUS_DISABLE_PATHSPEC_MATCH,
+	GTRepositoryStatusFlagsRecurseIgnoredDirectories = GIT_STATUS_RECURSE_IGNORED_DIRS,
+	GTRepositoryStatusFlagsRenamesHeadToIndex = GIT_STATUS_RENAMES_HEAD_TO_INDEX,
+	GTRepositoryStatusFlagsRenamesIndexToWorkingDirectory = GIT_STATUS_RENAMES_INDEX_TO_WORKDIR,
+	GTRepositoryStatusFlagsRenamesFromRewrites = GIT_STATUS_RENAMES_FROM_REWRITES,
+	GTRepositoryStatusFlagsSortCaseSensitively = GIT_STATUS_SORT_CASE_SENSITIVELY,
+	GTRepositoryStatusFlagsSortCaseInsensitively = GIT_STATUS_SORT_CASE_INSENSITIVELY,
+	GTRepositoryStatusFlagsIncludeUnreadable = GIT_STATUS_INCLUDE_UNREADABLE,
+	GTRepositoryStatusFlagsIncludeUnreadableAsUntracked = GIT_STATUS_INCLUDE_UNREADABLE_AS_UNTRACKED,
 } GTRepositoryStatusFlags;
 
 /// An `NSArray` of `NSStrings`s to limit the status to specific paths inside

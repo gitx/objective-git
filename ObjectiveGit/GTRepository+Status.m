@@ -26,13 +26,20 @@ NSString *const GTRepositoryStatusOptionsPathSpecArrayKey = @"GTRepositoryStatus
 	NSParameterAssert(block != NULL);
 	
 	__block git_status_options gitOptions = GIT_STATUS_OPTIONS_INIT;
-	gitOptions.flags = GIT_STATUS_OPT_DEFAULTS;
+	gitOptions.flags = GIT_STATUS_INCLUDE_IGNORED |
+		GIT_STATUS_INCLUDE_UNTRACKED |
+		GIT_STATUS_RECURSE_UNTRACKED_DIRS;
+	gitOptions.renames = GIT_STATUS_RENAMES_NONE;
 	
 	NSArray *pathSpec = options[GTRepositoryStatusOptionsPathSpecArrayKey];
 	if (pathSpec != nil) gitOptions.pathspec = pathSpec.git_strarray;
 		
 	NSNumber *flagsNumber = options[GTRepositoryStatusOptionsFlagsKey];
-	if (flagsNumber != nil) gitOptions.flags = flagsNumber.unsignedIntValue;
+	if (flagsNumber != nil) {
+		unsigned int flags = flagsNumber.unsignedIntValue;
+		gitOptions.flags = flags & ~GIT_STATUS_RENAMES_ALL;
+		gitOptions.renames = (git_status_renames_t)(flags & GIT_STATUS_RENAMES_ALL);
+	}
 		
 	NSNumber *showNumber = options[GTRepositoryStatusOptionsShowKey];
 	if (showNumber != nil) gitOptions.show = showNumber.unsignedIntValue;
