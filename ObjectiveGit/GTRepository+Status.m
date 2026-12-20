@@ -44,10 +44,10 @@ NSString *const GTRepositoryStatusOptionsPathSpecArrayKey = @"GTRepositoryStatus
 	NSNumber *showNumber = options[GTRepositoryStatusOptionsShowKey];
 	if (showNumber != nil) gitOptions.show = showNumber.unsignedIntValue;
 	
-	git_status_list *statusList;
-	int err = git_status_list_new(&statusList, self.git_repository, &gitOptions);
+	git_status *status = NULL;
+	int err = git_status_workdir(&status, self.git_repository, &gitOptions);
 	@onExit {
-		git_status_list_free(statusList);
+		if (status != NULL) git_status_free(status);
 		if (gitOptions.pathspec.count > 0) git_strarray_dispose(&gitOptions.pathspec);
 	};
 	
@@ -56,12 +56,12 @@ NSString *const GTRepositoryStatusOptionsPathSpecArrayKey = @"GTRepositoryStatus
 		return NO;
 	}
 	
-	size_t statusCount = git_status_list_entrycount(statusList);
+	size_t statusCount = git_status_entrycount(status);
 	if (statusCount < 1) return YES;
 	
 	BOOL stop = NO;
 	for (size_t idx = 0; idx < statusCount; idx++) {
-		const git_status_entry *entry = git_status_byindex(statusList, idx);
+		const git_status_entry *entry = git_status_byindex(status, idx);
 		GTStatusDelta *headToIndex = [[GTStatusDelta alloc] initWithGitDiffDelta:entry->head_to_index];
 		GTStatusDelta *indexToWorkDir = [[GTStatusDelta alloc] initWithGitDiffDelta:entry->index_to_workdir];
 		block(headToIndex, indexToWorkDir, &stop);

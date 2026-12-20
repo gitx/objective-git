@@ -477,6 +477,22 @@ describe(@"move head", ^{
 
 
 describe(@"-checkout:strategy:error:progressBlock:", ^{
+	it(@"should report progress and complete checkout", ^{
+		NSError *error = nil;
+		GTCommit *commit = [repository lookUpObjectBySHA:@"1d69f3c0aeaf0d62e25591987b93b8ffc53abd77" objectType:GTObjectTypeCommit error:&error];
+		expect(commit).notTo(beNil());
+		expect(error).to(beNil());
+
+		__block NSUInteger progressCalls = 0;
+		GTCheckoutOptions *options = [GTCheckoutOptions checkoutOptionsWithStrategy:GTCheckoutStrategyForce progressBlock:^(NSString *path, NSUInteger completedSteps, NSUInteger totalSteps) {
+			progressCalls++;
+		}];
+		BOOL result = [repository checkoutCommit:commit options:options error:&error];
+		expect(@(result)).to(beTruthy());
+		expect(error).to(beNil());
+		expect(@(progressCalls)).to(beGreaterThan(@(0)));
+	});
+
 	it(@"should allow references", ^{
 		NSError *error = nil;
 		GTReference *ref = [repository lookUpReferenceWithName:@"refs/heads/other-branch" error:&error];
