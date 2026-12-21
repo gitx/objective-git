@@ -25,6 +25,15 @@ NSString *textFilterContent = @"\nohai text-filter!";
 beforeEach(^{
 	repository = QuickSpec.current.testAppFixtureRepository;
 
+	NSError *configError = nil;
+	GTConfiguration *config = [repository configurationWithError:&configError];
+	expect(config).notTo(beNil());
+	expect(configError).to(beNil());
+	[config setBool:NO forKey:@"core.autocrlf"];
+	[config setString:@"/dev/null" forKey:@"core.attributesfile"];
+	expect([config stringForKey:@"core.autocrlf"]).to(equal(@"false"));
+	expect([config stringForKey:@"core.attributesfile"]).to(equal(@"/dev/null"));
+
 	NSString *attributes = @"READ* rf=true\n*.txt tf=true\n";
 	BOOL success = [attributes writeToURL:[repository.fileURL URLByAppendingPathComponent:@".gitattributes"] atomically:YES encoding:NSUTF8StringEncoding error:NULL];
 	expect(@(success)).to(beTruthy());

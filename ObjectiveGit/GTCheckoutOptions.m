@@ -61,11 +61,12 @@ typedef int  (^GTCheckoutNotifyBlock)(GTCheckoutNotifyFlags why, NSString *path,
 	return self;
 }
 
-static void GTCheckoutProgressCallback(const char *path, size_t completedSteps, size_t totalSteps, void *payload) {
-	if (payload == NULL) return;
+static int GTCheckoutProgressCallback(const char *path, size_t completedSteps, size_t totalSteps, void *payload) {
+	if (payload == NULL) return 0;
 	void (^block)(NSString *, NSUInteger, NSUInteger) = (__bridge id)payload;
 	NSString *nsPath = (path != NULL ? @(path) : nil);
 	block(nsPath, completedSteps, totalSteps);
+	return 0;
 }
 
 static int GTCheckoutNotifyCallback(git_checkout_notify_t why, const char *path, const git_diff_file *baseline, const git_diff_file *target, const git_diff_file *workdir, void *payload) {
